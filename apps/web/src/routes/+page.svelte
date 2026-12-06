@@ -35,7 +35,7 @@
 		},
 		{
 			q: "Will it handle a 300-page thesis?",
-			a: "Yes. Chapters and includes work, and the outline follows them. It compiles on your computer, so your machine is the only limit."
+			a: "Chapters and includes work, and the outline follows them. It compiles on your computer, so very large documents depend on your device and browser."
 		},
 		{
 			q: "Does biblatex work? What about biber?",
@@ -131,7 +131,7 @@
 			onclick={() => track('cta_clicked', { target: 'compare', location: 'hero_badge' })}
 		>
 			<span class="bg-raised text-foreground rounded-full px-2 py-0.5 text-xs font-medium shadow-(--surface-shadow)">New</span>
-			Live co-editing, comments and Git sync
+			Live co-editing, comments and Git on your own server
 			<IconArrowRight class="size-3.5" aria-hidden="true" />
 		</a>
 		<h1

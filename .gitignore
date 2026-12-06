@@ -43,3 +43,6 @@ pnpm-debug.log*
 
 # Test / coverage
 coverage/
+
+# Launch video source stays local; only launch.mp4 and launch.gif are tracked
+/launch-video/

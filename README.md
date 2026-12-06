@@ -8,19 +8,21 @@ Write real LaTeX in your browser. It compiles on your own device, no account nee
 
 **[Open the editor](https://glyphtex.nexonauts.com/workspace)** · **[Docs](https://glyphtex.nexonauts.com/docs)** · Open source
 
+<a href="launch.mp4"><img src="launch.gif" alt="GlyphTeX launch video: typing LaTeX, recompiling in the browser, and why local-first beats the cloud" width="720"></a>
+
 </div>
 
 ---
 
 ## Why it exists
 
-Overleaf made LaTeX easy to start. The catch is that your project lives on its servers: compiles queue and time out on the free plan, and history, Git and collaborators sit behind a paywall.
+Overleaf made LaTeX easy to start. The catch is that your project lives on its servers, and compile time, history, Git and collaborators depend on your plan.
 
-GlyphTeX runs the compiler in your browser tab. No build queue, no timeouts, no upload.
+GlyphTeX runs the compiler in your browser tab. No build queue and no upload.
 
 ## What you get
 
-- **Real LaTeX.** Standard `.tex` and `.bib`, math, figures, BibTeX/biblatex, thesis and journal templates.
+- **Real LaTeX.** Standard `.tex` and `.bib`, math, figures, BibTeX (biblatex with `backend=bibtex`), thesis and journal templates.
 - **Compiles on your device.** [Tectonic](https://tectonic-typesetting.github.io/) compiled to WebAssembly. The compiler downloads once (about 12 MB), then works offline.
 - **Live preview.** Source beside the PDF, click to jump between them, clickable error list with line numbers.
 - **Private by default.** Projects are stored in your browser. Nothing is uploaded unless you choose to share.

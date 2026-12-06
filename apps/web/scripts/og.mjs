@@ -19,15 +19,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "glyphtex.nexonauts.com";
 
 // Static pages: the heading mirrors each page's hero, the tail is set in muted ink.
+// The home card is baby-ui OG Soft Focus, prerendered from routes/og/home.png instead.
 const PAGES = [
-	{
-		path: "/",
-		eyebrow: "Free and open source",
-		title: "Write LaTeX",
-		tail: "on your machine.",
-		description:
-			"A LaTeX editor that compiles in your browser tab. Offline, no account, nothing uploaded."
-	},
 	{
 		path: "/engine",
 		eyebrow: "The engine",
