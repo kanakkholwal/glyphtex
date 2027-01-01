@@ -1,6 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "glyphtex-server",
+	"name": "overleaf-api",
+	"routes": [{ "pattern": "api.overleaf.prdai.dev", "custom_domain": true }],
 	"main": "src/entry/workers.ts",
 	"compatibility_date": "2026-11-01",
 	"compatibility_flags": ["nodejs_compat"],
@@ -12,14 +13,15 @@
 		"crons": ["17 3 * * *"]
 	},
 	"vars": {
-		"PUBLIC_URL": "https://glyphtex-api.nexonauts.com",
-		"APP_URL": "https://glyphtex.nexonauts.com",
-		"WEB_ORIGINS": "https://glyphtex.nexonauts.com,https://glyphx.nexonauts.com",
+		"PUBLIC_URL": "https://api.overleaf.prdai.dev",
+		"COOKIE_DOMAIN": "overleaf.prdai.dev",
+		"APP_URL": "https://overleaf.prdai.dev",
+		"WEB_ORIGINS": "https://overleaf.prdai.dev",
 		// The BLOBS R2 binding below needs no keys; use "s3" only with S3_* settings.
 		"BLOB_DRIVER": "r2",
 		"MAIL_DRIVER": "cloudflare",
 		// Must be an address on a domain onboarded to Cloudflare Email Sending.
-		"MAIL_FROM": "GlyphTeX <no-reply@nexonauts.com>",
+		"MAIL_FROM": "GlyphTeX <no-reply@prdai.dev>",
 		"QUEUE_DRIVER": "cloudflare",
 		"CLIENT_IP_HEADER": "cf-connecting-ip"
 	},
@@ -27,43 +29,36 @@
 	"send_email": [{ "name": "EMAIL" }],
 	// Lets /api/public/info report when this version was deployed.
 	"version_metadata": { "binding": "CF_VERSION_METADATA" },
-	// Secrets (wrangler secret put): BETTER_AUTH_SECRET, the S3_* keys when file storage is on,
-	// OAuth client secrets, and DATABASE_URL only if you skip Hyperdrive.
-	"hyperdrive": [
-		{
-			"binding": "HYPERDRIVE",
-			"id": "123e6961f2af4437a1904c295a6b85b5"
-		}
-	],
+	// Worker secrets: BETTER_AUTH_SECRET and DATABASE_URL.
 	// One object per live file; SQLite-backed so it is available on the Workers Free plan.
 	"durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "ProjectRoom" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProjectRoom"] }],
 	"kv_namespaces": [
 		{
 			"binding": "CACHE",
-			"id": "235da6e56fe841e78871b5f951ea0e3b"
+			"id": "e196bc7eea3a41bdb073e38950a762b5"
 		}
 	],
 	"r2_buckets": [
 		{
 			"binding": "BLOBS",
-			"bucket_name": "glyphtex-blobs"
+			"bucket_name": "overleaf-blobs"
 		}
 	],
 	"queues": {
 		"producers": [
 			{
 				"binding": "JOBS",
-				"queue": "glyphtex-jobs"
+				"queue": "overleaf-jobs"
 			}
 		],
 		"consumers": [
 			{
-				"queue": "glyphtex-jobs",
+				"queue": "overleaf-jobs",
 				"max_batch_size": 10,
 				// Matches MAX_JOB_ATTEMPTS in src/jobs/types.ts.
 				"max_retries": 8,
-				"dead_letter_queue": "glyphtex-jobs-dead"
+				"dead_letter_queue": "overleaf-jobs-dead"
 			}
 		]
 	},

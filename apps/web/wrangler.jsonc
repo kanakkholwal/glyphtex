@@ -8,8 +8,7 @@
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
 	},
-	// PUBLIC_GA_ID and PUBLIC_GLYPHTEX_SERVER_URL are unset: no third-party analytics,
-	// and account/cloud features stay hidden on this deployment.
+	"vars": { "PUBLIC_GLYPHTEX_SERVER_URL": "https://api.overleaf.prdai.dev" },
 	// Requires `prdai.dev` to be a zone on the same account as CLOUDFLARE_ACCOUNT_ID;
 	// wrangler then provisions the DNS record and cert.
 	"routes": [
